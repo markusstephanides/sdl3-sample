@@ -52,6 +52,15 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     SDL3_image::SDL3_image
 )
 
+# Copy assets next to executable
+if(NOT EMSCRIPTEN)
+    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets
+            $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets
+    )
+endif()
+
 # Copy DLLs next to executable on Windows
 if(WIN32)
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
