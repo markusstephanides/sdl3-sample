@@ -1,0 +1,52 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CPM_SOURCE_CACHE": "${sourceDir}/.cpm-cache"
+            }
+        },
+        {
+            "name": "desktop",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/desktop",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "desktop-release",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/desktop-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "web",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/web",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_TOOLCHAIN_FILE": "C:/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "desktop",
+            "configurePreset": "desktop"
+        },
+        {
+            "name": "desktop-release",
+            "configurePreset": "desktop-release"
+        },
+        {
+            "name": "web",
+            "configurePreset": "web"
+        }
+    ]
+}
