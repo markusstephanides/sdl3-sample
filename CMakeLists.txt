@@ -13,10 +13,12 @@ if(EMSCRIPTEN)
     set(SDL_LIB_SHARED OFF)
     set(SDL_LIB_STATIC ON)
     set(SDLIMAGE_SHARED_LIBS OFF)
+    set(SDLTTF_SHARED_LIBS OFF)
 else()
     set(SDL_LIB_SHARED ON)
     set(SDL_LIB_STATIC OFF)
     set(SDLIMAGE_SHARED_LIBS ON)
+    set(SDLTTF_SHARED_LIBS ON)
 endif()
 
 # SDL3
@@ -45,11 +47,24 @@ CPMAddPackage(
         "SDLIMAGE_WEBP OFF"
 )
 
+# SDL3_ttf
+CPMAddPackage(
+    NAME SDL3_ttf
+    GITHUB_REPOSITORY libsdl-org/SDL_ttf
+    GIT_TAG main
+    OPTIONS
+        "BUILD_SHARED_LIBS ${SDLTTF_SHARED_LIBS}"
+        "SDLTTF_VENDORED ON"
+        "SDLTTF_HARFBUZZ OFF"
+        "SDLTTF_SAMPLES OFF"
+)
+
 add_executable(${PROJECT_NAME} src/main.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     SDL3::SDL3
     SDL3_image::SDL3_image
+    SDL3_ttf::SDL3_ttf
 )
 
 # Copy assets next to executable
@@ -67,6 +82,7 @@ if(WIN32)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:SDL3::SDL3-shared>
             $<TARGET_FILE:SDL3_image-shared>
+            $<TARGET_FILE:SDL3_ttf-shared>
             $<TARGET_FILE_DIR:${PROJECT_NAME}>
     )
 endif()
